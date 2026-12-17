@@ -1,0 +1,402 @@
+/* =========================================================
+   EFFETS 3D & ANIMATIONS — à charger APRÈS style.css
+   ========================================================= */
+
+/* ---------- Barre de progression de scroll ---------- */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--color-orange), #ffd6b2, var(--color-blue-light));
+    z-index: 10000;
+    pointer-events: none;
+}
+
+/* ---------- Header en verre dépoli ---------- */
+header.site-header {
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+header.site-header.is-scrolled {
+    background-color: rgba(244, 236, 232, 0.72);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    box-shadow: 0 8px 30px rgba(49, 83, 91, 0.12);
+}
+
+/* ---------- HERO : scène 3D ---------- */
+.hero {
+    background:
+        radial-gradient(ellipse at 20% 20%, rgba(240, 137, 54, 0.18), transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(167, 168, 192, 0.22), transparent 55%),
+        var(--color-blue-dark);
+    perspective: 1000px;
+}
+
+.hero-3d-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+}
+.hero-3d-canvas.is-ready { opacity: 1; }
+
+.hero-skills { z-index: 1; }
+.hero-content {
+    z-index: 2;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Titre lettre par lettre en 3D */
+.hero-content h1 {
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    letter-spacing: 0.02em;
+    color: var(--color-white);
+    animation: fx-glow 5s ease-in-out infinite;
+}
+.fx-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 0.6em, -120px) rotateX(-90deg);
+    transform-origin: 50% 100%;
+    animation: fx-char-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: calc(var(--i) * 55ms + 200ms);
+}
+.hero-content h2,
+.hero-content p,
+.hero-content > a {
+    opacity: 0;
+    animation: fx-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.hero-content h2 { animation-delay: 0.75s; }
+.hero-content p  { animation-delay: 0.95s; }
+.hero-content > a { animation-delay: 1.15s; }
+
+@keyframes fx-char-in {
+    to { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0); }
+}
+@keyframes fx-rise {
+    from { opacity: 0; transform: translateY(30px); filter: blur(6px); }
+    to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes fx-glow {
+    0%, 100% { text-shadow: 0 0 0 rgba(240, 137, 54, 0); }
+    50%      { text-shadow: 0 0 28px rgba(240, 137, 54, 0.55), 0 0 60px rgba(240, 137, 54, 0.25); }
+}
+
+/* Bouton magnétique + lueur */
+.hero-content > a {
+    position: relative;
+    box-shadow: 0 10px 30px rgba(240, 137, 54, 0.25);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.hero-content > a:hover {
+    box-shadow: 0 14px 40px rgba(240, 137, 54, 0.45);
+}
+
+/* Bulles de compétences en verre */
+.hero-skill-bubble {
+    background: rgba(244, 236, 232, 0.14);
+    color: var(--color-white);
+    border: 1px solid rgba(244, 236, 232, 0.35);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Indicateur de scroll */
+.hero-scroll-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 32px;
+    width: 26px;
+    height: 42px;
+    margin-left: -13px;
+    border: 2px solid rgba(244, 236, 232, 0.6);
+    border-radius: 14px;
+    z-index: 2;
+    opacity: 0;
+    animation: fx-rise 1s 1.6s forwards;
+}
+.hero-scroll-hint::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 4px;
+    height: 8px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--color-orange);
+    animation: fx-scroll-dot 1.8s ease-in-out infinite;
+}
+@keyframes fx-scroll-dot {
+    0%   { transform: translateY(0); opacity: 1; }
+    70%  { transform: translateY(14px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 0; }
+}
+
+/* ---------- Apparition au scroll (reveal 3D) ---------- */
+.fx-reveal {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, 50px, -60px) rotateX(14deg);
+    transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--fx-delay, 0s);
+}
+.fx-reveal.fx-left  { transform: perspective(900px) translate3d(-60px, 0, -60px) rotateY(18deg); }
+.fx-reveal.fx-right { transform: perspective(900px) translate3d(60px, 0, -60px) rotateY(-18deg); }
+.fx-reveal.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- À propos : photo en 3D ---------- */
+.about-photo {
+    perspective: 1000px;
+}
+.about-photo .fx-tilt-inner {
+    position: relative;
+    display: inline-block;
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out;
+    border-radius: inherit;
+}
+.about-photo .fx-tilt-inner::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border: 2px solid var(--color-orange);
+    border-radius: 18px;
+    transform: translateZ(-40px);
+    opacity: 0.7;
+    pointer-events: none;
+}
+.about-photo img {
+    transform: translateZ(30px);
+}
+
+/* Barres de langues animées */
+.language .progress {
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background: linear-gradient(90deg, var(--color-black), var(--color-orange));
+}
+.language.is-in .progress { transform: scaleX(1); }
+
+/* Icônes logiciels : flottement + rotation 3D au survol */
+.tools-icons { perspective: 600px; }
+.tools-icons .project-meta-item {
+    animation: fx-float 4s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * -0.4s);
+}
+.tools-icons .project-meta-item img {
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
+}
+.tools-icons .project-meta-item:hover img {
+    transform: rotateY(360deg) scale(1.15);
+    filter: drop-shadow(0 8px 14px rgba(240, 137, 54, 0.45));
+}
+@keyframes fx-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+/* ---------- Projets : cartes 3D inclinables ---------- */
+.gallery { perspective: 1400px; }
+
+.gallery-item {
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+}
+
+.gallery-item > a {
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--color-white);
+    box-shadow: 0 5px 15px var(--color-shadow);
+    transform-style: preserve-3d;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--ts, 1));
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+    will-change: transform;
+}
+.gallery-item.is-tilting > a {
+    transition: transform 0.12s linear, box-shadow 0.4s ease;
+    box-shadow:
+        calc(var(--ry, 0deg) / 1deg * -1.2px) calc(var(--rx, 0deg) / 1deg * 1.2px + 24px) 50px rgba(49, 83, 91, 0.28);
+}
+
+/* Reflet lumineux qui suit la souris */
+.fx-glare {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+        circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.08) 35%,
+        transparent 60%
+    );
+    mix-blend-mode: soft-light;
+}
+.gallery-item.is-tilting .fx-glare { opacity: 1; }
+
+.gallery-item img {
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gallery-item:hover img { transform: scale(1.06); }
+
+
+/* Filtres : petite pression 3D */
+.filter-btn {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.filter-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(240, 137, 54, 0.22); }
+.filter-btn:active { transform: translateY(0) scale(0.96); }
+
+/* ---------- Contact ---------- */
+footer#contact {
+    position: relative;
+    overflow: hidden;
+}
+footer#contact .btn-download-cv,
+.btn-download-cv2 {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+footer#contact .btn-download-cv:hover,
+.btn-download-cv2:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(240, 137, 54, 0.35);
+}
+
+
+/* ---------- Fond 3D filaire (galerie + pages projets) ---------- */
+.wire-3d-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+}
+.wire-3d-canvas.is-fixed {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+}
+.wire-3d-canvas.is-ready { opacity: 1; }
+
+/* Galerie : le contenu passe au-dessus des formes */
+#projects.has-wire-bg {
+    position: relative;
+    isolation: isolate;
+}
+#projects.has-wire-bg > *:not(.wire-3d-canvas) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Pages projets */
+body.is-project-page > *:not(.wire-3d-canvas):not(.cursor-halo):not(.scroll-progress):not(.project-lightbox) {
+    position: relative;
+    z-index: 1;
+}
+body.is-project-page header.site-header { z-index: 1000; }
+body.is-project-page .project-back { position: fixed; }
+
+/* Carte projet en verre : on devine les formes 3D derrière */
+body.is-project-page .project-container {
+    background-color: rgba(244, 236, 232, 0.78);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 30px 80px rgba(49, 83, 91, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.project-image {
+    transform-style: preserve-3d;
+    will-change: transform;
+    border-radius: 12px;
+}
+.project-image.fx-reveal.is-in {
+    transition: transform 0.3s ease-out, opacity 1s ease;
+}
+
+/* Icônes des pages projets : rotation 3D comme sur l'accueil */
+.project-meta-icons { perspective: 600px; }
+.project-meta-icons .project-meta-item {
+    animation: fx-float 4s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * -0.4s);
+}
+.project-meta-icons .project-meta-item img {
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
+}
+.project-meta-icons .project-meta-item:hover img {
+    transform: rotateY(360deg) scale(1.15);
+    filter: drop-shadow(0 8px 14px rgba(240, 137, 54, 0.45));
+}
+
+/* Cartes "Voir un autre projet" : même inclinaison que la galerie */
+.related-project-card {
+    overflow: visible;
+    background: transparent;
+}
+.related-project-card > a {
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--color-white);
+    box-shadow: 0 5px 15px var(--color-shadow);
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--ts, 1));
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+    will-change: transform;
+}
+.related-project-card.is-tilting > a {
+    transition: transform 0.12s linear, box-shadow 0.4s ease;
+    box-shadow: 0 24px 50px rgba(49, 83, 91, 0.28);
+}
+.related-project-card.is-tilting .fx-glare { opacity: 1; }
+
+/* Bouton retour */
+.project-back {
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.project-back:hover {
+    transform: translateX(-4px);
+    box-shadow: 0 10px 24px rgba(240, 137, 54, 0.3);
+}
+
+/* ---------- Accessibilité : moins d'animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .fx-char, .hero-content h2, .hero-content p, .hero-content > a, .hero-scroll-hint {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .hero-content h1 { animation: none; }
+    .fx-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .tools-icons .project-meta-item,
+    .project-meta-icons .project-meta-item { animation: none; }
+    .wire-3d-canvas { display: none; }
+    .language .progress { transform: none; transition: none; }
+    .hero-3d-canvas { display: none; }
+}
+
+/* Écrans tactiles : pas d'inclinaison */
+@media (pointer: coarse) {
+    .gallery-item > a,
+    .related-project-card > a { transform: none !important; }
+}

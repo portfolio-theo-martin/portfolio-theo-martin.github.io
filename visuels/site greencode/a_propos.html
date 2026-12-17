@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./assets/image-1.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <title>À propos - GreenCode</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/a-propos.css"/>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="./styles/header.css"/>
+    <link rel="stylesheet" href="./styles/footer.css"/>
+
+
+
+
+    <style>
+		body {
+			background-color:black;
+		}
+	</style>
+</head>
+<body>
+  <main>
+    <section id="page">
+    
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-blur navbar-height fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="./index.html"><img src="./assets/image-1.png" alt="Logo"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="./index.html" data-translate-key="home">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./a_propos.html" data-translate-key="about">À propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./realisations.html" data-translate-key="projects">Réalisation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./blog.html" data-translate-key="blog">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./contact.html" data-translate-key="contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="language-selector d-flex align-items-center">
+                        <span id="language-text" style="margin-right: 5px;">EN</span>
+                        <a href="index_en.html"><img src="./assets/drapeau-anglais.png" alt="Drapeau anglais" style="cursor: pointer; display: block;"></a>
+                    </div>
+                    <div class="profile-icon ms-3">
+                        <a href="#" id="profileSelector">
+                            <img src="./assets/profil.png" alt="Profile Icon" style="margin-left: 10px; cursor: pointer; width: 32px; height: 32px;">
+                        </a>
+                        <ul class="profile-dropdown" id="profileDropdown">
+                                                            <li><a href="connecter.html">Connexion</a></li>
+                                                    </ul>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<script>
+    var profileSelector = document.getElementById('profileSelector');
+    var profileDropdown = document.getElementById('profileDropdown');
+
+    profileSelector.addEventListener('click', function() {
+        if (profileDropdown.style.display === "none" || profileDropdown.style.display === "") {
+            profileDropdown.style.display = "block";
+        } else {
+            profileDropdown.style.display = "none";
+        }
+    });
+
+    // Fermer le dropdown lorsque l'utilisateur clique en dehors de celui-ci
+    document.addEventListener('click', function(event) {
+        var isClickInside = profileSelector.contains(event.target) || profileDropdown.contains(event.target);
+        if (!isClickInside) {
+            profileDropdown.style.display = "none";
+        }
+    });
+    document.getElementById("english-flag").addEventListener("click", function(event) {
+        event.preventDefault();
+        var currentUrl = window.location.href;
+        var newUrl = currentUrl.replace("/fr/", "/en/");
+        window.location.href = newUrl;
+    });
+</script>
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+      <section id="titre-a-propos"> 
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-12">
+              <div class="titre">
+                <h1>À propos</h1>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="historique-greencode">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-12">
+              <h1>Historique,</h1>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12 col-lg-6 d-flex justify-content-center align-items-center">
+              <div class="vignette1">
+                <img src="./assets/photo-equipe.jpeg" alt="Photo de l'équipe de GreenCode" class="img-fluid">
+              </div> 
+            </div>
+            <div class="col-12 col-lg-6 ">
+              <div class="vignette2">
+                <p>En 2024, lors du second semestre, Christophe  LACHAUME nous a présenté un projet visant à créer une agence sur un thème spécifique, qui pour nous est le développement web, puis à organiser un événement autour de la truffe du Canada. Notre agence a pour objectif de révolutionner le monde du développement web en proposant des solutions innovantes et sécurisées pour répondre aux besoins croissants des entreprises doutant de la protection de leurs données.</p>
+              </div> 
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="equipe">
+    <div class="container-fluid">
+        <div class="contenu">
+            <h1 class="titre-equipe">L'équipe</h1>
+            <div id="multiItemCarousel" class="carousel slide" data-ride="carousel">
+                <div class="carousel-inner">
+                    <!-- Première slide -->
+                    <div class="carousel-item active">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="bulle">
+                                    <img src="./assets/benjamin.jpg" class="d-block w-100" alt="Image 1">
+                                    <div class="texte-equipe">
+                                        <h1>ARTHAUD Benjamin</h1>
+                                        <p>Inforgraphiste</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Deuxième slide -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="bulle">
+                                    <img src="./assets/alexandre.jpg" class="d-block w-100" alt="Image 2">
+                                    <div class="texte-equipe">
+                                        <h1>BARTZ Alexandre</h1>
+                                        <p>Responsable communication</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Troisième slide -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="bulle">
+                                    <img src="./assets/jean.jpg" class="d-block w-100" alt="Image 3">
+                                    <div class="texte-equipe">
+                                        <h1>CANO Jean</h1>
+                                        <p>Responsable stratégie en markenting</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Quatrième slide -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="bulle">
+                                    <img src="./assets/tom.jpg" class="d-block w-100" alt="Image 4">
+                                    <div class="texte-equipe">
+                                        <h1>EDY Tom</h1>
+                                        <p>Responsable audiovisuel</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Cinquième slide -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="bulle">
+                                    <img src="./assets/theo.jpg" class="d-block w-100" alt="Image 5">
+                                    <div class="texte-equipe">
+                                        <h1>MARTIN Théo</h1>
+                                        <p>Chef de projet - Graphiste et développeur web</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Sixième slide -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="bulle">
+                                    <img src="./assets/nazar.jpg" class="d-block w-100" alt="Image 6">
+                                    <div class="texte-equipe">
+                                        <h1>MOEGNI Nazar</h1>
+                                        <p>Développeur web</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Septième slide -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="bulle">
+                                    <img src="./assets/romain.jpg" class="d-block w-100" alt="Image 7">
+                                    <div class="texte-equipe">
+                                        <h1>TOMASZEWSKI Romain</h1>
+                                        <p>Développeur web - Responsable Communication</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contrôles du carrousel -->
+                <a class="carousel-control-prev" href="#multiItemCarousel" role="button" data-slide="prev">
+                    <span aria-hidden="true"><img src="./assets/bouton.png"></span>
+                    <span class="sr-only">Précédent</span>
+                </a>
+                <a class="carousel-control-next" href="#multiItemCarousel" role="button" data-slide="next">
+                    <span aria-hidden="true"><img src="./assets/bouton-droite.png"></span>
+                    <span class="sr-only">Suivant</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+      <section id="valeur">
+        <div class="container-fluid">
+            <div class="contenu">
+                <h1 class="titre-valeur">Nos valeurs</h1>
+                <div id="multiItemCarousel2" class="carousel slide" data-ride="carousel">
+                    <div class="carousel-inner">
+                        <!-- Première slide -->
+                        <div class="carousel-item active">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="bulle">
+                                        <img src="./assets/ecologoie.jpg" class="d-block w-100" alt="Image 1">
+                                        <div class="texte-valeur">
+                                          <h1>Ecologie</h1>
+                                          <p>Chez GreenCode, nous sommes très engagés pour la protection de l'environnement. Nous sommes persuadés que chaque petite action compte et travaillons chaque jour pour réduire notre empreinte écologique. Nous faisons au maximum chaque jour pour protéger notre planète.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Deuxième slide -->
+                        <div class="carousel-item">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="bulle">
+                                        <img src="./assets/adaptation.jpg" class="d-block w-100" alt="Image 2">
+                                        <div class="texte-valeur">
+                                          <h1>Adaptation</h1>
+                                          <p>Chez GreenCode, l'adaptation est l'une de nos valeurs fondamentales. Nous nous engageons à rester flexibles et à proposer un contenu personnalisé pour chaque client. Grâce à notre capacité à nous adapter, nous pouvons répondre efficacement aux défis et garantir la réussite des projets, tout en maintenant un service de haute qualité.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Troisième slide -->
+                        <div class="carousel-item">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="bulle">
+                                        <img src="./assets/qualite.jpg" class="d-block w-100" alt="Image 3">
+                                        <div class="texte-valeur">
+                                          <h1>Qualité</h1>
+                                          <p>Chez GreenCode, la qualité est notre priorité absolue. Notre équipe met tout en œuvre pour offrir des sites web qui répondent aux besoins spécifiques de nos clients. Chaque membre de notre équipe est passionné par son travail et s'engage à fournir des solutions de haute qualité, alliant innovation et fiabilité. </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Quatrième slide -->
+                        <div class="carousel-item">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="bulle">
+                                        <img src="./assets/securite.jpg" class="d-block w-100" alt="Image 4">
+                                        <div class="texte-valeur">
+                                          <h1>Sécurité</h1>
+                                          <p>Chez GreenCode, la sécurité des données est aussi une de nos valeurs très importantes. Nous comprenons l'importance de protéger les informations de nos clients et mettons tout en œuvre pour garantir leur confidentialité. Grâce à des technologies avancées et des protocoles de sécurité rigoureux, nous veillons à ce que chaque projet soit développé avec le plus haut niveau de protection, Notre engagement envers la sécurité des données assure que vos informations sont en de bonnes mains</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contrôles du carrousel -->
+                    <a class="carousel-control-prev" href="#multiItemCarousel2" role="button" data-slide="prev">
+                        <span aria-hidden="true"><img src="./assets/bouton.png" alt="bouton-precedent"></span>
+                        <span class="sr-only">Précédent</span>
+                    </a>
+                    <a class="carousel-control-next" href="#multiItemCarousel2" role="button" data-slide="next">
+                        <span aria-hidden="true"><img src="./assets/bouton-droite.png" alt="bouton-suivant"></span>
+                        <span class="sr-only">Suivant</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="waves">
+        <div class="wave" id="wave1"></div>
+        <div class="wave" id="wave2"></div>
+        <div class="wave" id="wave3"></div>
+        <div class="wave" id="wave4"></div>
+    </div>
+    <div class="content-footer">
+        <p>&copy;2024 GreenCode | All Rights Reserved</p>
+        <div>
+            <ul class="menu">
+                <li class="menu__item"><a class="menu__link" href="#" id="accueil-link">Accueil</a></li>
+            </ul>
+            <ul class="social-icon">
+                <li class="social-icon__item"><a class="social-icon__link" href="https://www.tiktok.com/@greencode_dev">
+                    <ion-icon name="logo-tiktok"></ion-icon>
+                </a></li>
+                <li class="social-icon__item"><a class="social-icon__link" href="https://www.linkedin.com/company/greencode-dev/about/">
+                    <ion-icon name="logo-linkedin"></ion-icon>
+                </a></li>
+                <li class="social-icon__item"><a class="social-icon__link" href="https://www.instagram.com/greencode_pro/">
+                    <ion-icon name="logo-instagram"></ion-icon>
+                </a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Portfolio - Shooting photo Coudou Parc</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="effects-3d.css">
+        <link rel="icon" href="logo-tm.png" type="image/png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header id="header" class="site-header">
+    <a href="index.html" class="btn-accueil">Portfolio - Théo Martin</a>
+    <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+        aria-label="Ouvrir le menu"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <nav id="site-navigation" class="site-nav">
+        <ul>
+            <li><a href="index.html#about">À propos</a></li>
+            <li><a href="index.html#projects">Projets</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+        <main>
+            <a href="index.html#projects" class="project-back">&larr; Retour</a>
+            <section class="projets">
+                <div class="project-container">
+                    <h2>Alternance - Shooting photo Coudou Parc - BUT MMI3</h2>
+                    <div class="project-image">
+                        <button class="carousel-btn left">&#10094;</button>
+                        
+                        <div class="carousel-track-wrapper">
+                            <div class="carousel-track">
+                                <div class="carousel-slide2"><img src="visuels/photo coudou/IMG_2888.jpg" alt="Shooting photo Coudou Parc - photo 1"></div>
+                                <div class="carousel-slide2"><img src="visuels/photo coudou/IMG_2913.JPG" alt="Shooting photo Coudou Parc - photo 2"></div>
+                                <div class="carousel-slide2"><img src="visuels/photo coudou/IMG_2943.jpg" alt="Shooting photo Coudou Parc - photo 3"></div>
+                                <div class="carousel-slide2"><img src="visuels/photo coudou/IMG_2977.jpg" alt="Shooting photo Coudou Parc - photo 4"></div>
+                                <div class="carousel-slide2"><img src="visuels/photo coudou/IMG_3155.jpg" alt="Shooting photo Coudou Parc - photo 5"></div>
+                            </div>
+                        </div>
+                        
+                        <button class="carousel-btn right">&#10095;</button>
+                    </div>
+
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            const track = document.querySelector('.carousel-track');
+                            const slides = document.querySelectorAll('.carousel-slide2');
+                            const prevBtn = document.querySelector('.carousel-btn.left');
+                            const nextBtn = document.querySelector('.carousel-btn.right');
+
+                            if (!track || !slides.length || !prevBtn || !nextBtn) return;
+
+                            let currentSlideIndex = 0;
+                            const totalSlides = slides.length;
+                            const fadeDuration = 280;
+                            let isTransitioning = false;
+
+                            function updateCarousel() {
+                                const slideWidth = slides[0].offsetWidth;
+                                track.style.transform = `translateX(-${currentSlideIndex * slideWidth}px)`;
+                            }
+
+                            function goToSlide(nextIndex) {
+                                if (isTransitioning || nextIndex === currentSlideIndex) return;
+                                isTransitioning = true;
+                                track.classList.add('is-fading');
+
+                                window.setTimeout(() => {
+                                    currentSlideIndex = nextIndex;
+                                    updateCarousel();
+                                    track.classList.remove('is-fading');
+                                    isTransitioning = false;
+                                }, fadeDuration);
+                            }
+
+                            function nextSlide() {
+                                goToSlide((currentSlideIndex + 1) % totalSlides);
+                            }
+
+                            function prevSlide() {
+                                goToSlide((currentSlideIndex - 1 + totalSlides) % totalSlides);
+                            }
+
+                            nextBtn.addEventListener('click', nextSlide);
+                            prevBtn.addEventListener('click', prevSlide);
+                            window.addEventListener('resize', updateCarousel);
+                            updateCarousel();
+                        });
+                    </script>
+
+                    <div class="project-text">
+                        <p>
+                            J'ai piloté l'organisation d'un shooting photo mettant en scène les membres volontaires de l'équipe. Ce projet visait à humaniser la communication du parc et à constituer une banque d'images professionnelles et attrayantes.
+                        </p>
+                        <p>
+                            J'ai coordonné le shooting sur le terrain, en dirigeant les participants pour obtenir des clichés naturels reflétant l'esprit convivial de l'entreprise. Après une phase rigoureuse de sélection et de retouche, j'ai exploité ces visuels pour alimenter divers supports stratégiques. Ces images ont été intégrées aux réseaux sociaux, au site web pour moderniser l'interface, ainsi qu'aux supports print, tels que le flyer annuel du parc.
+                        </p>
+                        <p>
+                            Cette expérience m'a permis de consolider mes compétences en photographie et en direction artistique.
+                        </p>
+                        <h3 class="project-meta-heading">Analyse critique</h3>
+                        <p>
+                            Avec le recul, j'aurais organisé une mise en scène dédiée à un anniversaire fictif. Ce segment représente une source de revenus majeure pour le parc et l'absence de visuels qualitatifs pour l'illustrer reste un axe d'amélioration pour la stratégie de vente.
+                        </p>
+                        <div class="project-meta-groups">
+                            <section class="project-meta-block" aria-labelledby="coudou-photo-tools-title">
+                                <h3 id="coudou-photo-tools-title">Logiciels utilisés</h3>
+                                <div class="project-meta-icons">
+                                    <div class="project-meta-item" data-label="Adobe Lightroom">
+                                        <img src="icons/lightroom.png" alt="Adobe Lightroom">
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </section>
+                <section class="related-projects" aria-labelledby="related-projects-title">
+        <div class="related-projects-inner">
+            <div class="related-projects-heading">
+                <h3 id="related-projects-title">Voir un autre projet</h3>
+            </div>
+            <div class="related-projects-carousel" data-related-carousel>
+                <button type="button" class="related-projects-nav related-projects-prev" aria-label="Projet précédent">&#10094;</button>
+                <div class="related-projects-viewport">
+                    <div class="related-projects-track">
+                                                    <article class="related-project-card">
+                                <a href="coudou.html">
+                                    <div class="related-project-media">
+                                        <img
+                                            src="visuels/post/logo-coudou-parc.png.webp"
+                                            alt="Animation réseaux sociaux Coudou Parc"
+                                        >
+                                    </div>
+                                    <p>Animation réseaux sociaux Coudou Parc</p>
+                                </a>
+                            </article>
+                                                    <article class="related-project-card">
+                                <a href="post-sercca.html">
+                                    <div class="related-project-media">
+                                        <img
+                                            src="visuels/post/post-arrivee-sur-linkedin.png"
+                                            alt="Communication SERCCA Group"
+                                        >
+                                    </div>
+                                    <p>Communication SERCCA Group</p>
+                                </a>
+                            </article>
+                                                    <article class="related-project-card">
+                                <a href="greencode.html">
+                                    <div class="related-project-media">
+                                        <img
+                                            src="visuels/post/post-accueil1.png"
+                                            alt="Agence GreenCode"
+                                        >
+                                    </div>
+                                    <p>Agence GreenCode</p>
+                                </a>
+                            </article>
+                                                    <article class="related-project-card">
+                                <a href="coudou-halloween.html">
+                                    <div class="related-project-media">
+                                        <img
+                                            src="visuels/coudou halloween/IMG_3236.jpg"
+                                            alt="Animation stand photographie Coudou Parc"
+                                        >
+                                    </div>
+                                    <p>Animation stand photographie Coudou Parc</p>
+                                </a>
+                            </article>
+                                                    <article class="related-project-card">
+                                <a href="pk.html">
+                                    <div class="related-project-media">
+                                        <img
+                                            src="visuels/video/pk.png"
+                                            alt="Reportage Le Para Karaté"
+                                        >
+                                    </div>
+                                    <p>Reportage Le Para Karaté</p>
+                                </a>
+                            </article>
+                                                    <article class="related-project-card">
+                                <a href="voiture-photo.html">
+                                    <div class="related-project-media">
+                                        <img
+                                            src="visuels/Photo voiture/IMG_2433.jpg"
+                                            alt="Shooting Circuit Paul Ricard"
+                                        >
+                                    </div>
+                                    <p>Shooting Circuit Paul Ricard</p>
+                                </a>
+                            </article>
+                                                    <article class="related-project-card">
+                                <a href="sercca-site.html">
+                                    <div class="related-project-media">
+                                        <img
+                                            src="visuels/post/post-arrivee-sur-linkedin.png"
+                                            alt="Refonte du site web de SERCCA Group"
+                                        >
+                                    </div>
+                                    <p>Refonte du site web de SERCCA Group</p>
+                                </a>
+                            </article>
+                                                    <article class="related-project-card">
+                                <a href="fort-vision.html">
+                                    <div class="related-project-media">
+                                        <img
+                                            src="visuels/fortvision/images/logo1.png"
+                                            alt="Fort Vision"
+                                        >
+                                    </div>
+                                    <p>Fort Vision</p>
+                                </a>
+                            </article>
+                                                    <article class="related-project-card">
+                                <a href="guiimouve.html">
+                                    <div class="related-project-media">
+                                        <img
+                                            src="visuels/minia/minia-histoire-de-pokemon.png"
+                                            alt="Miniatures YouTube"
+                                        >
+                                    </div>
+                                    <p>Miniatures YouTube</p>
+                                </a>
+                            </article>
+                                                    <article class="related-project-card">
+                                <a href="bk.html">
+                                    <div class="related-project-media">
+                                        <img
+                                            src="visuels/video/bk.png"
+                                            alt="Publicité fictive Burger King"
+                                        >
+                                    </div>
+                                    <p>Publicité fictive Burger King</p>
+                                </a>
+                            </article>
+                                            </div>
+                </div>
+                <button type="button" class="related-projects-nav related-projects-next" aria-label="Projet suivant">&#10095;</button>
+            </div>
+        </div>
+    </section>
+        </main>
+        <footer id="contact">
+            <h2>Contactez-moi</h2>
+            <p>Email : <a href="mailto:theom83500@gmail.com" class="lien">theom83500@gmail.com</a></p>
+            <p><a href="https://www.linkedin.com/in/th%C3%A9o-martin-a64693279/" target="_blank" rel="noopener noreferrer" class="lien">Mon profil LinkedIn</a></p>
+            <a href="cv theo martin chargé de communication.pdf" download class="btn-download-cv">Télécharger mon CV</a>
+        </footer>
+    
+        <script src="script.js"></script>
+        <script type="module" src="effects-3d.js"></script>
+    </body>
+</html>

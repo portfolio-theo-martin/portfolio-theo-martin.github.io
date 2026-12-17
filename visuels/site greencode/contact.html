@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" href="./assets/image-1.png" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#000000" />
+        <title>Contact - GreenCode</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <link rel="stylesheet" href="./styles/footer.css"/>
+        <link rel="stylesheet" href="./styles/header.css"/>
+        <link rel="stylesheet" href="./styles/contact.css"/>
+
+    </head>
+    <body>
+    
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-blur navbar-height fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="./index.html"><img src="./assets/image-1.png" alt="Logo"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="./index.html" data-translate-key="home">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./a_propos.html" data-translate-key="about">À propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./realisations.html" data-translate-key="projects">Réalisation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./blog.html" data-translate-key="blog">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./contact.html" data-translate-key="contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="language-selector d-flex align-items-center">
+                        <span id="language-text" style="margin-right: 5px;">EN</span>
+                        <a href="index_en.html"><img src="./assets/drapeau-anglais.png" alt="Drapeau anglais" style="cursor: pointer; display: block;"></a>
+                    </div>
+                    <div class="profile-icon ms-3">
+                        <a href="#" id="profileSelector">
+                            <img src="./assets/profil.png" alt="Profile Icon" style="margin-left: 10px; cursor: pointer; width: 32px; height: 32px;">
+                        </a>
+                        <ul class="profile-dropdown" id="profileDropdown">
+                                                            <li><a href="connecter.html">Connexion</a></li>
+                                                    </ul>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<script>
+    var profileSelector = document.getElementById('profileSelector');
+    var profileDropdown = document.getElementById('profileDropdown');
+
+    profileSelector.addEventListener('click', function() {
+        if (profileDropdown.style.display === "none" || profileDropdown.style.display === "") {
+            profileDropdown.style.display = "block";
+        } else {
+            profileDropdown.style.display = "none";
+        }
+    });
+
+    // Fermer le dropdown lorsque l'utilisateur clique en dehors de celui-ci
+    document.addEventListener('click', function(event) {
+        var isClickInside = profileSelector.contains(event.target) || profileDropdown.contains(event.target);
+        if (!isClickInside) {
+            profileDropdown.style.display = "none";
+        }
+    });
+    document.getElementById("english-flag").addEventListener("click", function(event) {
+        event.preventDefault();
+        var currentUrl = window.location.href;
+        var newUrl = currentUrl.replace("/fr/", "/en/");
+        window.location.href = newUrl;
+    });
+</script>
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+        <main class="container">
+            <section>
+                <div class="contenu">
+                    <section class="titre" id="titre">
+                        <h1>Contact</h1>
+                    </section>
+                </div>
+                <div class="container d-flex flex-md-row flex-column">
+                    <div class="contact-info d-flex flex-column justify-content-start">
+                        <h2>Contact</h2>
+                        <p>Email: greencode.contact.pro@gmail.com</p>
+                        <p>Numéro: 0606060606</p>
+                        <p>Adresse: 70 Av. Roger Devoucoux, 83000 Toulon</p>
+                        <p>Bienvenue sur notre page de contact. Si vous avez des questions ou si vous souhaitez obtenir de plus amples informations, n'hésitez pas à nous contacter. Notre équipe est là pour vous aider. Nous espérons avoir bientôt de vos nouvelles !</p>
+                    </div>
+                    <div class="formulaire d-flex flex-column justify-content-start">
+                        <form method="POST" action="./send_email.html">
+                            <div class="form-group">
+                                <label for="nom">Nom :</label>
+                                <input type="text" class="form-control" id="nom" name="nom" placeholder="Nom" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prenom">Prénom :</label>
+                                <input type="text" class="form-control" id="prenom" name="prenom" placeholder="Prénom" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="mail">Mail :</label>
+                                <input type="email" class="form-control" id="mail" name="mail" placeholder="Mail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message :</label>
+                                <textarea class="form-control" id="message" name="message" rows="3" placeholder="Message" required></textarea>
+                            </div>
+                            <button type="submit" id="envoyer" class="btn btn-dark">Envoyer</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    <footer class="footer">
+    <div class="waves">
+        <div class="wave" id="wave1"></div>
+        <div class="wave" id="wave2"></div>
+        <div class="wave" id="wave3"></div>
+        <div class="wave" id="wave4"></div>
+    </div>
+    <div class="content-footer">
+        <p>&copy;2024 GreenCode | All Rights Reserved</p>
+        <div>
+            <ul class="menu">
+                <li class="menu__item"><a class="menu__link" href="#" id="accueil-link">Accueil</a></li>
+            </ul>
+            <ul class="social-icon">
+                <li class="social-icon__item"><a class="social-icon__link" href="https://www.tiktok.com/@greencode_dev">
+                    <ion-icon name="logo-tiktok"></ion-icon>
+                </a></li>
+                <li class="social-icon__item"><a class="social-icon__link" href="https://www.linkedin.com/company/greencode-dev/about/">
+                    <ion-icon name="logo-linkedin"></ion-icon>
+                </a></li>
+                <li class="social-icon__item"><a class="social-icon__link" href="https://www.instagram.com/greencode_pro/">
+                    <ion-icon name="logo-instagram"></ion-icon>
+                </a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>    </body>
+</html>

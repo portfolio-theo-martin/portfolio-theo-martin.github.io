@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Portfolio - Théo Martin</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="effects-3d.css">
+        <link rel="icon" href="logo-tm.png" type="image/png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+
+    </head>
+    <body>
+        <header id="header" class="site-header">
+    <a href="index.html" class="btn-accueil">Portfolio - Théo Martin</a>
+    <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+        aria-label="Ouvrir le menu"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <nav id="site-navigation" class="site-nav">
+        <ul>
+            <li><a href="index.html#about">À propos</a></li>
+            <li><a href="index.html#projects">Projets</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+        <main> 
+            <section class="hero" id="hero">
+                <div class="hero-skills" aria-hidden="true"></div>
+                <div class="hero-content">
+                    <h1>Portfolio</h1>
+                    <h2>Théo Martin</h2>
+                    <p>Chargé de communication</p>
+                    <a href="#projects">Découvrir mes projets</a>
+                </div>
+            </section>
+
+            <section class="about" id="about">
+                <div class="about-container">
+                    <div class="about-photo">
+                        <img src="photo-moi.jpeg" alt="Photo de Théo Martin">
+                    </div>
+                    <div class="about-text">
+                        <h2>À propos de moi</h2>
+                        <p>
+                            Je m'appelle <span class="highlight">Théo Martin</span>, étudiant en troisième année de BUT Métiers du Multimédia et de l’Internet à Toulon.  
+                            Je suis passionné par la <span class="highlight">communication numérique et digitale</span>.  
+                            <br>
+                            Spécialisé dans la <span class="highlight">création</span> et la <span class="highlight">mise en œuvre de stratégies de communication efficaces</span>.  
+                            Assez polyvalent, je conçois des <span class="highlight">supports adaptés à différents besoins</span>, qu’il s’agisse de la création de visuels, de contenus web ou vidéos.
+                        </p>
+
+                        
+                        <h3>Les logiciels que j'utilise :</h3>
+                        <div class="tools-icons">
+                            <div class="project-meta-item" data-label="Adobe Photoshop">
+                                <img src="icons/Adobe_Photoshop.svg" alt="Adobe Photoshop">
+                            </div>
+                            <div class="project-meta-item" data-label="Adobe Illustrator">
+                                <img src="icons/Adobe_Illustrator.svg" alt="Adobe Illustrator">
+                            </div>
+                            <div class="project-meta-item" data-label="Adobe InDesign">
+                                <img src="icons/Adobe_InDesign.svg" alt="Adobe InDesign">
+                            </div>
+                            <div class="project-meta-item" data-label="Adobe Premiere Pro">
+                                <img src="icons/Adobe_Premiere_Pro.svg" alt="Adobe Premiere Pro">
+                            </div>
+                            <div class="project-meta-item" data-label="Adobe After Effects">
+                                <img src="icons/Adobe_After_Effects.svg" alt="Adobe After Effects">
+                            </div>
+                            <div class="project-meta-item" data-label="Adobe Lightroom">
+                                <img src="icons/lightroom.png" alt="Adobe Lightroom">
+                            </div>
+                            <div class="project-meta-item" data-label="CapCut">
+                                <img src="icons/capcut.svg" alt="CapCut">
+                            </div>
+                            <div class="project-meta-item" data-label="Figma">
+                                <img src="icons/Figma-logo.svg" alt="Figma">
+                            </div>
+                            <div class="project-meta-item" data-label="Pack Office">
+                                <img src="icons/pack-office.png" alt="Pack Office">
+                            </div>
+                            <div class="project-meta-item" data-label="Canva">
+                                <img src="icons/Canva-Logo-PNG.png" alt="Canva">
+                            </div>
+                        </div>
+            
+                        <!-- Langues -->
+                        <h3>Langues parlées :</h3>
+                        <div class="language">
+                            <span>Français</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 100%;"></div>
+                            </div>
+                            <span class="progress-percent">100%</span>
+                        </div>
+                        <div class="language">
+                            <span>Anglais</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 60%;"></div>
+                            </div>
+                            <span class="progress-percent">60%</span>
+                        </div>
+                        <div class="language">
+                            <span>Espagnol</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 30%;"></div>
+                            </div>
+                            <span class="progress-percent">30%</span>
+                        </div>
+                        <a href="cv theo martin chargé de communication.pdf" download class="btn-download-cv2">Télécharger mon CV</a>
+                    </div>
+                </div>
+            </section>
+            
+
+            <section id="projects" class="projects">
+                <div class="title-projects">
+                    <h2>Mes Projets</h2>
+                    <h3>Découvrez mes differents projets réalisés en entreprise, cadre scolaire ou personnel</h3>
+                </div>
+
+                <div class="filter-buttons" aria-label="Filtres des projets">
+                    <button type="button" class="filter-btn is-active" data-filter="all">Tous</button>
+                    <button type="button" class="filter-btn" data-filter="post">Communication</button>
+                    <button type="button" class="filter-btn" data-filter="creation">Création numérique</button>
+                    <button type="button" class="filter-btn" data-filter="dev">Développement</button>
+                </div>
+
+                <!-- Galerie -->
+                <div class="gallery">
+                    <!-- Exemple d'item, répète selon tes projets -->
+                    
+                    <div class="gallery-item" data-category="post">
+                       <a href="coudou.html" rel="noopener noreferrer">
+                           <img src="visuels/post/logo-coudou-parc.png.webp" alt="Post Coudou">
+                           <p>Animation réseaux sociaux Coudou Parc</p>
+                       </a>
+                   </div>
+                   
+                   <div class="gallery-item" data-category="post">
+                       <a href="post-sercca.html" rel="noopener noreferrer">
+                           <img src="visuels/post/post-arrivee-sur-linkedin.png" alt="Post SERCCA">
+                           <p>Communication SERCCA Group</p>
+                        </a>
+                    </div>
+                    
+                    <div class="gallery-item" data-category="post">
+                        <a href="greencode.html" rel="noopener noreferrer">
+                            <img src="visuels/post/post-accueil1.png" alt="Agence GreenCode">
+                            <p>Agence GreenCode</p>
+                        </a>
+                    </div>
+
+                    <div class="gallery-item" data-category="creation">
+                       <a href="coudou-halloween.html" rel="noopener noreferrer">
+                           <img src="visuels/coudou halloween/IMG_3236.jpg" alt="Animation stand photographie Coudou Parc">
+                           <p>Animation stand photographie Coudou Parc</p>
+                        </a>
+                    </div>
+                    <div class="gallery-item" data-category="creation">
+                        <a href="pk.html" rel="noopener noreferrer">
+                            <img src="visuels/video/pk.png" alt="Vidéo 1">
+                            <p>Reportage Le Para Karaté</p>
+                        </a>
+                    </div>
+                    <div class="gallery-item" data-category="creation">
+                       <a href="coudou-photo.html" rel="noopener noreferrer">
+                           <img src="visuels/photo coudou/IMG_2943.jpg" alt="Shooting photo Coudou Parc">
+                           <p>Shooting photo Coudou Parc</p>
+                       </a>
+                   </div>
+                   
+
+                    <div class="gallery-item" data-category="creation">
+                       <a href="voiture-photo.html" rel="noopener noreferrer">
+                           <img src="visuels/Photo voiture/IMG_2433.jpg" alt="Shooting photo voiture">
+                           <p>Shooting Circuit Paul Ricard</p>
+                       </a>
+                   </div>
+
+
+                    <div class="gallery-item" data-category="dev">
+                        <a href="sercca-site.html" rel="noopener noreferrer">
+                            <img src="visuels/post/post-arrivee-sur-linkedin.png" alt="Refonte du site web de SERCCA Group">
+                            <p>Refonte du site web de SERCCA Group</p>
+                        </a>
+                    </div>
+
+                    <div class="gallery-item" data-category="dev">
+                        <a href="fort-vision.html" rel="noopener noreferrer">
+                            <img src="visuels/fortvision/images/logo1.png" alt="Fort Vision">
+                            <p>Fort Vision</p>
+                        </a>
+                    </div>
+
+                    
+                    
+
+                   <div class="gallery-item" data-category="creation">
+                       <a href="guiimouve.html">
+                           <img src="visuels/minia/minia-histoire-de-pokemon.png" alt="Miniature 1">
+                           <p>Miniatures Youtube</p>
+                        </a>   
+                    </div>
+                    
+                    <div class="gallery-item" data-category="creation">
+                        <a href="bk.html" rel="noopener noreferrer">
+                            <img src="visuels/video/bk.png" alt="Vidéo 1">
+                            <p>Publicité fictive Burger King</p>
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="show-more-container">
+                    <button id="toggleProjectsBtn" type="button">Afficher plus</button>
+                </div>
+            </section>
+            <footer id="contact">
+            <h2>Contactez-moi</h2>
+            <p>Email : <a href="mailto:theom83500@gmail.com" class="lien">theom83500@gmail.com</a></p>
+            <p><a href="https://www.linkedin.com/in/th%C3%A9o-martin-a64693279/" target="_blank" rel="noopener noreferrer" class="lien">Mon profil LinkedIn</a></p>
+            <a href="cv theo martin chargé de communication.pdf" download class="btn-download-cv">Télécharger mon CV</a>
+        </footer>
+    </main>
+        
+        <script src="script.js"></script>
+        <script type="module" src="effects-3d.js"></script>
+    </body>
+</html>

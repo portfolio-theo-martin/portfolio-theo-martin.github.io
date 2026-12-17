@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" href="./assets/image-1.png" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#000000" />
+        <title>GreenCode</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./styles/index.css"/>
+        <link rel="stylesheet" href="./styles/footer.css"/>
+        <link rel="stylesheet" href="./styles/header.css"/>
+    </head>
+    <body>
+        
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-blur navbar-height fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="./index.html"><img src="./assets/image-1.png" alt="Logo"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="./index.html" data-translate-key="home">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./a_propos.html" data-translate-key="about">À propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./realisations.html" data-translate-key="projects">Réalisation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./blog.html" data-translate-key="blog">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./contact.html" data-translate-key="contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="language-selector d-flex align-items-center">
+                        <span id="language-text" style="margin-right: 5px;">EN</span>
+                        <a href="index_en.html"><img src="./assets/drapeau-anglais.png" alt="Drapeau anglais" style="cursor: pointer; display: block;"></a>
+                    </div>
+                    <div class="profile-icon ms-3">
+                        <a href="#" id="profileSelector">
+                            <img src="./assets/profil.png" alt="Profile Icon" style="margin-left: 10px; cursor: pointer; width: 32px; height: 32px;">
+                        </a>
+                        <ul class="profile-dropdown" id="profileDropdown">
+                                                            <li><a href="connecter.html">Connexion</a></li>
+                                                    </ul>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<script>
+    var profileSelector = document.getElementById('profileSelector');
+    var profileDropdown = document.getElementById('profileDropdown');
+
+    profileSelector.addEventListener('click', function() {
+        if (profileDropdown.style.display === "none" || profileDropdown.style.display === "") {
+            profileDropdown.style.display = "block";
+        } else {
+            profileDropdown.style.display = "none";
+        }
+    });
+
+    // Fermer le dropdown lorsque l'utilisateur clique en dehors de celui-ci
+    document.addEventListener('click', function(event) {
+        var isClickInside = profileSelector.contains(event.target) || profileDropdown.contains(event.target);
+        if (!isClickInside) {
+            profileDropdown.style.display = "none";
+        }
+    });
+    document.getElementById("english-flag").addEventListener("click", function(event) {
+        event.preventDefault();
+        var currentUrl = window.location.href;
+        var newUrl = currentUrl.replace("/fr/", "/en/");
+        window.location.href = newUrl;
+    });
+</script>
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+        <section class="main-content" id="main-content">
+            <video id="background-video" autoplay loop muted playsinline style="filter: brightness(70%); height: 100%; width: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: -1;">
+                <source src="./assets/teaser.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h1>GreenCode</h1>
+            <h2>Avec nous, le digital c'est réel.</h2>
+            <div id="button-container">
+                <div class="mute-icon-container" id="mute-btn">
+                    <i class="material-icons mute-icon">volume_off</i>
+                </div>
+                <div class="fullscreen-icon-container" id="fullscreen-btn">
+                    <i class="material-icons fullscreen-icon">fullscreen</i>
+                </div>
+                <div target="_blank" class="mute-icon-container">
+                    <a href="https://www.youtube.com/watch?v=MfB9_DzU9C0">
+                        <svg height="2.8vw" width="2.8vw" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 461.001 461.001" xml:space="preserve">
+                                <g>
+                                    <path style="fill:#ffffff;" d="M365.257,67.393H95.744C42.866,67.393,0,110.259,0,163.137v134.728
+                                        c0,52.878,42.866,95.744,95.744,95.744h269.513c52.878,0,95.744-42.866,95.744-95.744V163.137
+                                        C461.001,110.259,418.135,67.393,365.257,67.393z M300.506,237.056l-126.06,60.123c-3.359,1.602-7.239-0.847-7.239-4.568V168.607
+                                        c0-3.774,3.982-6.22,7.348-4.514l126.06,63.881C304.363,229.873,304.298,235.248,300.506,237.056z"/>
+                                </g>
+                            </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <main class="container-fluid p-0">
+
+            <section class="info" id="info">
+                <img src="./assets/logo.png" alt="">
+                <p id="info-text">GreenCode est une agence de développement web composée de 7 étudiants en formation MMI à l'IUT de Toulon, engagés dans la réalisation d'un projet scolaire.</p>
+            </section>
+            <section class="cible" id="cible">
+                <div class="container">
+                    <h1 id="pour-qui-title" class="text-center mb-5">Pour qui ?</h1>
+                    <div id="carouselExampleIndicators" class="carousel slide d-lg-none" data-ride="carousel">
+                        <a class="carousel-control-prev custom-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+                            <img src="./assets/bouton-gauche.png" alt="" height="30px" width="30px">
+                        </a>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <div class="column text-center">
+                                    <img src="./assets/etudiant.avif" alt="Image 1" class="img-fluid rounded-circle mb-3">
+                                    <h2 id="etudiant-title">Étudiants</h2>
+                                    <p class="paragraph" id="etudiant-text">Notre agence vous accompagne pour créer votre site web personnalisé ou votre portfolio, adapté à vos besoins et à votre style.</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="column text-center">
+                                    <img src="./assets/entreprise.avif" alt="Image 2" class="img-fluid rounded-circle mb-3">
+                                    <h2 id="entreprise-title">Entreprises</h2>
+                                    <p class="paragraph" id="entreprise-text">Prêt à développer votre entreprise en ligne ? Vous êtes au bon endroit.</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="column text-center">
+                                    <img src="./assets/prof.jpeg" alt="Image 3" class="img-fluid rounded-circle mb-3">
+                                    <h2 id="prof-title">Professeurs</h2>
+                                    <p class="paragraph" id="prof-text">Notre agence vous offre la possibilité de créer votre propre site web personnalisé ou portfolio, parfaitement adapté à vos besoins académiques et professionnels.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a class="carousel-control-next custom-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+                            <img src="./assets/bouton-droite.png" alt="" height="30px" width="30px">
+                        </a>
+                    </div>
+                    <div class="row justify-content-center d-none d-lg-flex">
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="column text-center">
+                                <img src="./assets/etudiant.avif" alt="Image 1" class="img-fluid rounded-circle mb-3">
+                                <h2 id="etudiant-title">Étudiants</h2>
+                                <p class="paragraph" id="etudiant-text">Notre agence vous accompagne pour créer votre site web personnalisé ou votre portfolio, adapté à vos besoins et à votre style.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="column text-center">
+                                <img src="./assets/entreprise.avif" alt="Image 2" class="img-fluid rounded-circle mb-3">
+                                <h2 id="entreprise-title">Entreprises</h2>
+                                <p class="paragraph" id="entreprise-text">Prêt à développer votre entreprise en ligne ? Vous êtes au bon endroit.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="column text-center">
+                                <img src="./assets/prof.jpeg" alt="Image 3" class="img-fluid rounded-circle mb-3">
+                                <h2 id="prof-title">Professeurs</h2>
+                                <p class="paragraph" id="prof-text">Notre agence vous offre la possibilité de créer votre propre site web personnalisé ou portfolio, parfaitement adapté à vos besoins académiques et professionnels.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>          
+            <section class="contact" id="contact-section">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8 text-center">
+                            <h1 id="contact-title">GreenCode vous propose...</h1> 
+                            <p id="contact-text">Vous avez besoin d'assistance ou d'informations supplémentaires ? </p>
+                            <a href="#" id="contact-link" class="btn btn-primary btn-lg">Contact</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="confiance">
+                <div class="container">
+                    <h1 class="text-center">Ils nous font confiance !</h1>
+                    <div id="slider" class="position-relative">
+                        <a id="slide-link" href="#" target="_blank">
+                            <img src="./assets/stellaverse.png" alt="" id="slide" class="img-fluid">
+                        </a>
+                        <div id="precedent" onclick="ChangeSlide(-1)">
+                            <img src="./assets/bouton-gauche.png" alt="" height="30px" width="30px">
+                        </div>
+                        <div id="suivant" onclick="ChangeSlide(1)">
+                            <img src="./assets/bouton-droite.png" alt="" height="30px" width="30px">
+                        </div>
+                    </div>
+                </div>
+            </section>      
+        </main>
+        <footer class="footer">
+    <div class="waves">
+        <div class="wave" id="wave1"></div>
+        <div class="wave" id="wave2"></div>
+        <div class="wave" id="wave3"></div>
+        <div class="wave" id="wave4"></div>
+    </div>
+    <div class="content-footer">
+        <p>&copy;2024 GreenCode | All Rights Reserved</p>
+        <div>
+            <ul class="menu">
+                <li class="menu__item"><a class="menu__link" href="#" id="accueil-link">Accueil</a></li>
+            </ul>
+            <ul class="social-icon">
+                <li class="social-icon__item"><a class="social-icon__link" href="https://www.tiktok.com/@greencode_dev">
+                    <ion-icon name="logo-tiktok"></ion-icon>
+                </a></li>
+                <li class="social-icon__item"><a class="social-icon__link" href="https://www.linkedin.com/company/greencode-dev/about/">
+                    <ion-icon name="logo-linkedin"></ion-icon>
+                </a></li>
+                <li class="social-icon__item"><a class="social-icon__link" href="https://www.instagram.com/greencode_pro/">
+                    <ion-icon name="logo-instagram"></ion-icon>
+                </a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>        <script>
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var video = document.getElementById('background-video');
+            var fullscreenBtn = document.getElementById('fullscreen-btn');
+            var muteBtn = document.getElementById('mute-btn');
+            var isMuted = true;
+
+            fullscreenBtn.addEventListener('click', function () {
+                if (video.requestFullscreen) {
+                    video.requestFullscreen();
+                } else if (video.mozRequestFullScreen) { /* Firefox */
+                    video.mozRequestFullScreen();
+                } else if (video.webkitRequestFullscreen) { /* Chrome, Safari and Opera */
+                    video.webkitRequestFullscreen();
+                } else if (video.msRequestFullscreen) { /* IE/Edge */
+                    video.msRequestFullscreen();
+                }
+            });
+
+            muteBtn.addEventListener('click', function () {
+                if (isMuted) {
+                    video.muted = false;
+                    isMuted = false;
+                    muteBtn.innerHTML = '<i class="material-icons mute-icon">volume_up</i>'; // Icon for sound enabled
+                } else {
+                    video.muted = true;
+                    isMuted = true;
+                    muteBtn.innerHTML = '<i class="material-icons mute-icon">volume_off</i>'; // Icon for sound disabled
+                }
+            });
+
+            video.addEventListener('click', function () {
+                if (video.requestFullscreen && !document.fullscreenElement) {
+                    video.requestFullscreen();
+                }
+            });
+        });
+        
+        const slides = [
+            { src: "./assets/stellaverse.png", link: "http://stellaverse.fr" },
+            { src: "./assets/spidocom.png", link: "https://spidocom.com" },
+            { src: "./assets/brigitte.png", link: "" }
+        ];
+        let numero = 0;
+        let intervalId = setInterval(() => ChangeSlide(1), 20000);
+
+        function ChangeSlide(sens) {
+            const slideElement = document.getElementById("slide");
+            const slideLink = document.getElementById("slide-link");
+
+            slideElement.classList.remove('slideToLeft', 'slideToRight', 'slideOutToRight', 'slideInFromLeft');
+            void slideElement.offsetWidth;
+
+            if (sens === 1) {
+                slideElement.classList.add('slideToLeft');
+            } else {
+                slideElement.classList.add('slideOutToRight');
+            }
+
+            setTimeout(() => {
+                numero = numero + sens;
+                if (numero < 0) numero = slides.length - 1;
+                if (numero >= slides.length) numero = 0;
+
+                slideElement.src = slides[numero].src;
+                slideLink.href = slides[numero].link;
+
+                slideElement.classList.remove('slideToLeft', 'slideToRight', 'slideOutToRight', 'slideInFromLeft');
+                void slideElement.offsetWidth;
+
+                if (sens === 1) {
+                    slideElement.classList.add('slideToRight');
+                } else {
+                    slideElement.classList.add('slideInFromLeft');
+                }
+
+                clearInterval(intervalId);
+                intervalId = setInterval(() => ChangeSlide(1), 20000);
+            }, 2000);
+        }
+
+        document.getElementById("slide").src = slides[0].src;
+        document.getElementById("slide-link").href = slides[0].link;
+
+
+
+
+        </script>
+
+
+
+
+    </body>
+</html>
