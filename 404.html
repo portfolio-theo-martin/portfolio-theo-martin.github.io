@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio - Théo Martin</title>
+<script>
+  // Redirige les anciennes adresses .php vers les nouvelles pages .html
+  (function () {
+    var p = location.pathname;
+    if (/\.php$/i.test(p)) {
+      var target = p.replace(/\.php$/i, ".html");
+      if (/\/index\.html$/i.test(target)) target = target.replace(/index\.html$/i, "");
+      location.replace(target + location.search + location.hash);
+    } else {
+      location.replace("/");
+    }
+  })();
+</script>
+</head>
+<body></body>
+</html>
